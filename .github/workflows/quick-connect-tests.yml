@@ -1,0 +1,27 @@
+name: Quick Connect tests
+
+on:
+  push:
+    paths:
+      - "Quick_Connect/**"
+      - ".github/workflows/quick-connect-tests.yml"
+  pull_request:
+    paths:
+      - "Quick_Connect/**"
+      - ".github/workflows/quick-connect-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Quick_Connect
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -r requirements-dev.txt
+      - name: Unit and directory tests
+        run: python -m pytest tests -q --ignore=tests/test_live_tunnel_connect.py
